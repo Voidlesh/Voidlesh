@@ -3,11 +3,11 @@
   <img alt="voidlesh, with a black hole as the o" src="assets/void-light.svg" width="100%">
 </picture>
 
-<p align="center"><sub>Every streak in the disc is one of my GitHub contributions from the last year. The older it gets, the closer it drifts to the hole.</sub></p>
+<p align="center"><sub>Each streak around the o is one of my GitHub contributions from the last year. Updated daily.</sub></p>
 
 Hey, I'm Voidlesh. I like building my own version of things. So far that includes a dictation app, a browser and a Minecraft mod.
 
-### What made it out of the void
+### Projects
 
 **[Murmel](https://github.com/Voidlesh/Murmel)** types what you say. Hold a key, talk, let go, and the text lands at your cursor. It runs on your own PC, and it's free. <br><sub>Windows · Python, Electron · [download](https://github.com/Voidlesh/Murmel/releases/latest)</sub>
 
@@ -17,27 +17,6 @@ Hey, I'm Voidlesh. I like building my own version of things. So far that include
 
 I also make Discord bots, mostly in TypeScript.
 
-### Say hi
+### Contact
 
-I'm `voidlesh` on Discord.
-
-<details>
-<summary><sub>do not look into the void</sub></summary>
-<br>
-
-```text
-                 .  · ˙ ˙ ·  .
-             ·                   ·
-          ·         ______          ·
-         ·       .-'      '-.        ·
-         ·      (     ●      )       ·
-         ·       '-.______.-'        ·
-          ·                         ·
-             ·                   ·
-                 '  · . . ·  '
-
-        it looked back. it says you should
-        go to bed and fix that bug tomorrow.
-```
-
-</details>
+Write me on Discord: `voidlesh`
