@@ -9,9 +9,9 @@ const WEEKS = 12;
 const DAYS_PER_WEEK = 7;
 const MAX_GRID_STEPS = 4;
 
-const WIDTH = 840;
-const HEIGHT = 330;
-const PLOT = { left: 52, right: 764, top: 62, bottom: 262 };
+const WIDTH = 600; // small, so the text stays readable when a phone scales the image down
+const HEIGHT = 270;
+const PLOT = { left: 46, right: 536, top: 50, bottom: 208 };
 const WEEK_WIDTH = (PLOT.right - PLOT.left) / WEEKS;
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
@@ -44,10 +44,11 @@ function render(weeks, theme) {
   const step = gridStep(total);
   const top = Math.max(1, Math.ceil(total / step)) * step;
   const y = (value) => PLOT.bottom - (value / top) * (PLOT.bottom - PLOT.top);
+  const endX = PLOT.left + (WEEK_WIDTH / DAYS_PER_WEEK) * days.length;
   const weekCenter = (i) => (PLOT.left + WEEK_WIDTH * (i + 0.5)).toFixed(1);
 
   const grid = Array.from({ length: top / step + 1 }, (_, i) => i * step)
-    .map((value) => `<path d="M${PLOT.left} ${y(value).toFixed(1)}H${PLOT.right}" stroke="${theme.grid}"/><text x="${PLOT.left - 10}" y="${(y(value) + 5).toFixed(1)}" text-anchor="end" fill="${theme.muted}">${value}</text>`)
+    .map((value) => `<path d="M${PLOT.left} ${y(value).toFixed(1)}H${endX.toFixed(1)}" stroke="${theme.grid}"/><text x="${PLOT.left - 8}" y="${(y(value) + 5).toFixed(1)}" text-anchor="end" fill="${theme.muted}">${value}</text>`)
     .join("");
   const points = Array.from({ length: days.length + 1 }, (_, i) => ({
     x: PLOT.left + (WEEK_WIDTH / DAYS_PER_WEEK) * i,
@@ -58,18 +59,18 @@ function render(weeks, theme) {
   const labels = weeks
     .map((week, i) => {
       const added = sumCounts(week);
-      const date = i % 2 === 1 ? `<text x="${weekCenter(i)}" y="315" fill="${theme.muted}">${formatDate(week[0].date)}</text>` : "";
-      return `<text x="${weekCenter(i)}" y="289" font-size="17" font-weight="600" fill="${added ? theme.text : theme.muted}">${added ? `+${added}` : 0}</text>${date}`;
+      const date = i % 2 === 1 ? `<text x="${weekCenter(i)}" y="256" fill="${theme.muted}">${formatDate(week[0].date)}</text>` : "";
+      return `<text x="${weekCenter(i)}" y="233" font-size="16" font-weight="600" fill="${added ? theme.text : theme.muted}">${added ? `+${added}` : 0}</text>${date}`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="${FONT}" font-size="15" role="img" aria-label="${title}. New per week, oldest first: ${weeks.map(sumCounts).join(", ")}.">
-  <text x="0" y="24" font-size="20" font-weight="600" fill="${theme.text}">${title}</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="${FONT}" font-size="14" role="img" aria-label="${title}. New per week, oldest first: ${weeks.map(sumCounts).join(", ")}.">
+  <text x="0" y="20" font-size="18" font-weight="600" fill="${theme.text}">${title}</text>
   ${grid}
   <path d="${line}V${PLOT.bottom}H${PLOT.left}Z" fill="${theme.line}" opacity=".15"/>
   <path d="${line}" fill="none" stroke="${theme.line}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="${end.x.toFixed(1)}" cy="${end.y.toFixed(1)}" r="5.5" fill="${theme.line}"/>
-  <text x="${(end.x + 12).toFixed(1)}" y="${(end.y + 7).toFixed(1)}" font-size="20" font-weight="700" fill="${theme.text}">${total}</text>
+  <text x="${(end.x + 10).toFixed(1)}" y="${(end.y + 6).toFixed(1)}" font-size="18" font-weight="700" fill="${theme.text}">${total}</text>
   <g text-anchor="middle">${labels}</g>
 </svg>
 `;

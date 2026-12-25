@@ -26,4 +26,4 @@ Message me on Discord: `voidlesh`
   <img alt="Line graph of my GitHub contributions over the last 12 weeks, added up day by day" src="assets/activity-light.svg" width="100%">
 </picture>
 
-<p align="center"><sub>The line adds up my GitHub contributions. Below it: how many were new each week, with the date the week started. Updated daily.</sub></p>
+<p align="center"><sub>The line adds up my GitHub contributions. The numbers below it are the new ones per week. Updated daily.</sub></p>
