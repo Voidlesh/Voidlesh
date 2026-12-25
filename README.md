@@ -18,3 +18,12 @@ I also make Discord bots.
 ### Contact
 
 Message me on Discord: `voidlesh`
+
+### Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img alt="Line graph of my GitHub contributions over the last 12 weeks, added up day by day" src="assets/activity-light.svg" width="100%">
+</picture>
+
+<p align="center"><sub>The line adds up my GitHub contributions. The numbers below it are the new ones per week. Updated daily.</sub></p>

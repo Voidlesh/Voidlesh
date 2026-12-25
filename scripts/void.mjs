@@ -1,10 +1,10 @@
 // Renders the README header: a black hole whose disc is made of real GitHub contributions.
 // Usage: GITHUB_TOKEN=... node scripts/void.mjs <username>
 import { mkdirSync, writeFileSync } from "node:fs";
+import { fetchDays, sumCounts } from "./contributions.mjs";
 import { HOLE, LETTERS } from "./wordmark.mjs";
 
 const USERNAME = process.argv[2] ?? "Voidlesh";
-const TOKEN = process.env.GITHUB_TOKEN;
 const OUT_DIR = "assets";
 
 const WIDTH = 840;
@@ -22,26 +22,6 @@ const THEMES = {
   dark: { text: "#f0f6fc", hole: "#000000", ring: "#ede9fe", glow: "#8b5cf6", glowOpacity: 0.7, star: "#c9d1d9", disc: ["#ffffff", "#ddd6fe", "#a78bfa", "#8b5cf6"] },
   light: { text: "#1f2328", hole: "#0b0712", ring: "#7c3aed", glow: "#8b5cf6", glowOpacity: 0.35, star: "#8c959f", disc: ["#c4b5fd", "#a78bfa", "#8b5cf6", "#7c3aed"] },
 };
-
-async function fetchDailyCounts() {
-  if (!TOKEN) throw new Error("GITHUB_TOKEN is not set");
-  const query = `query($login: String!) {
-    user(login: $login) {
-      contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount } } } }
-    }
-  }`;
-  const res = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, variables: { login: USERNAME } }),
-  });
-  if (!res.ok) throw new Error(`GitHub API responded ${res.status}: ${await res.text()}`);
-  const json = await res.json();
-  if (json.errors) throw new Error(`GitHub API error: ${JSON.stringify(json.errors)}`);
-  return json.data.user.contributionsCollection.contributionCalendar.weeks
-    .flatMap((week) => week.contributionDays)
-    .map((day) => day.contributionCount);
-}
 
 // Seeded, so the picture only changes when the contributions do.
 function createRandom(seed) {
@@ -118,7 +98,7 @@ function render(total, theme) {
 `;
 }
 
-const total = (await fetchDailyCounts()).reduce((sum, count) => sum + count, 0);
+const total = sumCounts(await fetchDays(USERNAME));
 mkdirSync(OUT_DIR, { recursive: true });
 for (const [name, theme] of Object.entries(THEMES)) {
   writeFileSync(`${OUT_DIR}/void-${name}.svg`, render(total, theme));
