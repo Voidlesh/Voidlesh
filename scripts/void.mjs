@@ -90,8 +90,10 @@ function render(total, theme) {
   const defs = bands.map((d, i) => `<path id="b${i}" d="${d}"/>`).join("");
   const spin = bands.map((_, i) => `.s${i}{animation-duration:${orbitSeconds(i).toFixed(1)}s}`).join("");
   const colorOf = (i) => theme.disc[Math.floor((i / BANDS) * theme.disc.length)];
+  // Only behind the letters: in front, its clipped edge would show.
+  const haze = `<circle r="${((INNER + OUTER) / 2.3).toFixed(1)}" fill="none" stroke="url(#haze)" stroke-width="${(OUTER - INNER).toFixed(1)}"/>`;
   const half = (clip) => `<g clip-path="url(#${clip})"><g transform="scale(1 ${SQUASH})">
-      <circle r="${((INNER + OUTER) / 2.3).toFixed(1)}" fill="none" stroke="url(#haze)" stroke-width="${(OUTER - INNER).toFixed(1)}"/>
+      ${clip === "back" ? haze : ""}
       ${bands.map((_, i) => `<g class="s s${i}" stroke="${colorOf(i)}" stroke-width="${(5.6 - i * 0.35).toFixed(2)}" opacity="${(1 - i * 0.07).toFixed(2)}"><use href="#b${i}"/></g>`).join("")}
     </g></g>`;
   const place = `translate(${HOLE.x} ${HOLE.y}) rotate(${TILT})`;

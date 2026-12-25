@@ -15,8 +15,8 @@ Hey, I'm Voidlesh. I like building my own version of things. So far that include
 
 **[HugoSMP Enhanced](https://github.com/Voidlesh/HugoSMPEnhanced)** is an unofficial client mod for HugoSMP.net. It makes the auction house readable, tracks your money and warns you about scammers. <br><sub>Minecraft · Java, Fabric · alpha · [releases](https://github.com/Voidlesh/HugoSMPEnhanced/releases)</sub>
 
-I also make Discord bots, mostly in TypeScript.
+I also make Discord bots.
 
 ### Contact
 
-Write me on Discord: `voidlesh`
+Message me on Discord: `voidlesh`
