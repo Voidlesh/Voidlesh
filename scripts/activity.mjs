@@ -16,8 +16,8 @@ const WEEK_WIDTH = (PLOT.right - PLOT.left) / WEEKS;
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
 const THEMES = {
-  dark: { text: "#f0f6fc", muted: "#9198a1", grid: "#30363d", line: "#3fb950" },
-  light: { text: "#1f2328", muted: "#59636e", grid: "#d1d9e0", line: "#1a7f37" },
+  dark: { text: "#f0f6fc", muted: "#9198a1", grid: "#1c2128", line: "#3fb950" },
+  light: { text: "#1f2328", muted: "#59636e", grid: "#eaeef2", line: "#1a7f37" },
 };
 
 // GitHub weeks start on Sunday, and so does the calendar. Only the current week can be shorter.
